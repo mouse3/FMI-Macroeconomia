@@ -21,9 +21,9 @@ $$S80/S20=\frac{\text{ingreso acum. quinto quintil}}{\text{ingreso acum. primer 
 
 ### PIB Real per cápita Calculado (Deflactación)
 El PIB real per cápita ajustado mediante un año base de referencia del Índice de Precios al Consumidor (IPC) se define como:
-$$\text{PIB}_{\text{Real}} = \left(\frac{\text{PIB}_{\text{Nominal}}}{\text{IPC}}\right) \times \text{IPC}_{\text{base}}$$
-Siendo $\text{IPC}_{\text{base}}$ el valor del índice correspondiente al año base seleccionado (por ejemplo, 2010).
+$$ \text{PIB}_{\text{Real}} = \left(\frac{\text{PIB}_{\text{Nominal}}}{\text{IPC}}\right) \times \text{IPC}_{\text{base}} $$
+Siendo $ \text{IPC}_{\text{base}} $ el valor del índice correspondiente al año base seleccionado (por ejemplo, 2010).
 
 ### Desviación del PIB Real frente al Ideal
 La desviación porcentual entre el PIB real calculado internamente y el valor de referencia estándar (PIB ideal en PPA) se define como:
-$$\text{Desviación (\%)} = \left(\frac{\text{PIB}_{\text{Real}} - \text{PIB}_{\text{Ideal}}}{\text{PIB}_{\text{Ideal}}}\right) \times 100$$
+$$ \text{Desviación (\%)} = \left(\frac{\text{PIB}_{\text{Real}} - \text{PIB}_{\text{Ideal}}}{\text{PIB}_{\text{Ideal}}}\right) \times 100 $$
