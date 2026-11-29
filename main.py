@@ -17,12 +17,12 @@ import plotly.graph_objects as go
 # -------------------------------------------------------------------------
 # CONFIGURACIÓN: País y Rango de Años
 # -------------------------------------------------------------------------
-PAIS = "ESP"
+PAIS = "CN"
 EDAD_JUBILACION_REF = 64  # Ajustable según el país (ej. Francia = 64)
 ANIO_INICIO = 2000
 ANIO_FIN = 2025
-ARCHIVO_SALIDA = "dashboard.html"
-
+ARCHIVO_SALIDA = f"estudios/v1/{PAIS}({str(ANIO_INICIO)[-2:]}-{str(ANIO_FIN)[-2:]}).html"
+print(f"Archivo Salida: '{ARCHIVO_SALIDA}'")
 # Definición de indicadores principales
 INDICADORES = {
     "PIB_Nominal_per_capita": "NY.GDP.PCAP.PP.CD",
