@@ -26,4 +26,4 @@ Siendo $ \text{IPC}_{\text{base}} $ el valor del índice correspondiente al año
 
 ### Desviación del PIB Real frente al Ideal
 La desviación porcentual entre el PIB real calculado internamente y el valor de referencia estándar (PIB ideal en PPA) se define como:
-$$ \text{Desviación (\%)} = \left(\frac{\text{PIB}_{\text{Real}} - \text{PIB}_{\text{Ideal}}}{\text{PIB}_{\text{Ideal}}}\right) \times 100 $$
+$$ \text{Desviación (\pp)} = \left(\frac{\text{PIB}_{\text{Real}} - \text{PIB}_{\text{Ideal}}}{\text{PIB}_{\text{Ideal}}}\right) \times 100 $$
