@@ -5,6 +5,7 @@ interactivo (zoom, pan, hover con valores exactos) que se puede abrir en
 cualquier navegador sin necesidad de tener Python instalado.
 """
 
+import os
 import time
 import webbrowser
 import pandas as pd
@@ -21,8 +22,14 @@ PAIS = "CN"
 EDAD_JUBILACION_REF = 64  # Ajustable según el país (ej. Francia = 64)
 ANIO_INICIO = 2000
 ANIO_FIN = 2025
-ARCHIVO_SALIDA = f"estudios/v1/{PAIS}({str(ANIO_INICIO)[-2:]}-{str(ANIO_FIN)[-2:]}).html"
+
+# Definir la ruta de la carpeta y del archivo de manera limpia
+CARPETA_SALIDA = "estudios/v1"
+NOMBRE_ARCHIVO = f"{PAIS}({str(ANIO_INICIO)[-2:]}-{str(ANIO_FIN)[-2:]}).html"
+ARCHIVO_SALIDA = os.path.join(CARPETA_SALIDA, NOMBRE_ARCHIVO)
+
 print(f"Archivo Salida: '{ARCHIVO_SALIDA}'")
+
 # Definición de indicadores principales
 INDICADORES = {
     "PIB_Nominal_per_capita": "NY.GDP.PCAP.PP.CD",
@@ -152,8 +159,7 @@ def procesar_datos(df_final):
     # Inflación Anual
     df_final["Inflacion_Anual"] = df_final["IPC"].pct_change(fill_method=None) * 100
     
-    # CORRECCIÓN DEL CÁLCULO DEL PIB REAL:
-    # Usar el IPC de un año base de referencia (por ejemplo, 2010 donde el índice suele ser 100)
+    # Cálculo del PIB Real
     fila_2010 = df_final.loc[df_final["Año"] == 2010, "IPC"]
     if not fila_2010.empty and pd.notna(fila_2010.values[0]):
         ipc_base = fila_2010.values[0]
@@ -367,6 +373,10 @@ def main():
         return
 
     print("¡Procesamiento completado con éxito!")
+    
+    # Asegurar que el directorio de salida exista antes de guardar
+    os.makedirs(CARPETA_SALIDA, exist_ok=True)
+    
     fig = construir_dashboard(df_final, PAIS)
     fig.write_html(
         ARCHIVO_SALIDA,
@@ -376,9 +386,11 @@ def main():
     print(f"Dashboard interactivo guardado en: {ARCHIVO_SALIDA}")
 
     try:
-        webbrowser.open(ARCHIVO_SALIDA)
-    except Exception:
-        pass
+        # Se pasa la ruta completa (ARCHIVO_SALIDA) y se convierte a absoluta por compatibilidad
+        ruta_absoluta = os.path.abspath(ARCHIVO_SALIDA)
+        webbrowser.open(f"file://{ruta_absoluta}")
+    except Exception as e:
+        print(f"No se pudo abrir el navegador automáticamente: {e}")
 
 
 if __name__ == "__main__":
